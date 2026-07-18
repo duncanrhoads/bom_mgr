@@ -4,7 +4,7 @@ from typing import Self
 
 from attr import dataclass
 
-from database_helpers import DATABASE_NAME, get_part_id, init_db, clear_db
+from database.database_helpers import DATABASE_NAME, get_part_id
 
 
 @dataclass
@@ -185,12 +185,5 @@ def delete_part(project_name: str, part_num: str) -> bool:
         conn.close()
 
 
-def test():
-    insert_part("test_prj", Item(part_num="part_num", quant=2, price_per_unit=7))
-    insert_part("test_prj", Item(part_num="twos", quant=3, url="url"))
-    delete_part("test_prj", "part_num")
-    purchase_part("test_prj", "twos")
-
-
 if __name__ == "__main__":
-    test()
+    print("gng why are you running this as main")
