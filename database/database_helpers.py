@@ -1,6 +1,8 @@
 import sqlite3 as sql
 import os
 
+__all__ = ["DATABASE_NAME", "get_part_id"]
+
 DATABASE_NAME = "data/bom.db"
 
 

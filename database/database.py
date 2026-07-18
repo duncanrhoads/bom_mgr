@@ -4,7 +4,7 @@ from typing import Self
 
 from attr import dataclass
 
-from database.database_helpers import DATABASE_NAME, get_part_id
+from .database_helpers import DATABASE_NAME, get_part_id
 
 
 @dataclass
@@ -183,6 +183,48 @@ def delete_part(project_name: str, part_num: str) -> bool:
         return False
     finally:
         conn.close()
+
+
+def get_all_parts():
+    conn = sql.connect(DATABASE_NAME)
+    conn.row_factory = sql.Row
+    cursor = conn.cursor()
+    cursor.execute("PRAGMA foreign_keys = ON;")
+
+    res = []
+    try:
+        # Execute the delete command
+        cursor.execute("SELECT * FROM parts;")
+
+        res = cursor.fetchall()
+
+    except sql.Error as e:
+        print(f"Database error: {e}")
+    finally:
+        conn.close()
+
+    return [dict(row) for row in res]
+
+
+def get_all_projects():
+    conn = sql.connect(DATABASE_NAME)
+    conn.row_factory = sql.Row
+    cursor = conn.cursor()
+    cursor.execute("PRAGMA foreign_keys = ON;")
+
+    res = []
+    try:
+        # Execute the delete command
+        cursor.execute("SELECT * FROM projects;")
+
+        res = cursor.fetchall()
+
+    except sql.Error as e:
+        print(f"Database error: {e}")
+    finally:
+        conn.close()
+
+    return [dict(row) for row in res]
 
 
 if __name__ == "__main__":
